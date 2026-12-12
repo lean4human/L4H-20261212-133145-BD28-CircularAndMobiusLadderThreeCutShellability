@@ -9,5 +9,36 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-133145-BD28-CircularAndMobiusLadderThreeCutShellability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 5$ and both choices $t\\in\\{0,1\\}$, is the three-cut complex $\\Delta_3(G_n^t)$ shellable?\n\nThe facets of $\\Delta_3(G_n^t)$ are the sets $V\\setminus T$ where $|T|=3$ and the induced subgraph $G_n^t[T]$ is disconnected. Every facet has $2n-3$ vertices. A shelling is a nonempty order $F_1,\\ldots,F_m$ of all facets, each appearing once, such that for every $i<j$ there exist $\\ell<j$ and $w\\in F_j\\setminus F_i$ with\n$$\nF_j\\setminus F_\\ell=\\{w\\}.\n$$\nThis condition says that each intersection with an earlier facet lies in a codimension-one face shared with an earlier facet.",
+          "title": "Shellability of three-cut complexes of circular and Möbius ladders",
+          "value": "A uniform shelling describes how the facets of these cut complexes attach along codimension-one faces and settles the smallest cut size in the paper’s shellability question."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 5$ 和两种接缝 $t\\in\\{0,1\\}$，三割复形 $\\Delta_3(G_n^t)$ 是否可壳？\n\n$\\Delta_3(G_n^t)$ 的极大面是所有满足 $|T|=3$ 且诱导子图 $G_n^t[T]$ 不连通的顶点集 $T$ 的补集 $V\\setminus T$。每个极大面有 $2n-3$ 个顶点。壳序是全体极大面的非空排列 $F_1,\\ldots,F_m$，每个极大面恰出现一次，并且对任意 $i<j$，存在 $\\ell<j$ 和 $w\\in F_j\\setminus F_i$，使得\n$$\nF_j\\setminus F_\\ell=\\{w\\}.\n$$\n这个条件要求当前极大面与任一在先极大面的交，都包含在当前极大面和某个在先极大面共有的余维一面中。",
+          "title": "环形梯图与莫比乌斯梯图三割复形的可壳性",
+          "value": "统一的壳序说明这些割复形的极大面如何沿余维一面依次附加，并解答论文可壳性问题中割集大小最小的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anshu Agarwal",
+          "Biplab Basak",
+          "Utkarsh Dubey",
+          "Debolina Ghosh"
+        ],
+        "locator": "Question Nine dot Three in the subsection on shellability, restricted to cut sets of size three.",
+        "path": "README.md",
+        "prior_credit": "Agarwal, Basak, Dubey, and Ghosh asked the shellability question over a range of cut sizes and reported checked shelling orders for five and six columns. Trureturing gives a uniform shelling for cut sets of size three for both seams at every allowed number of columns.",
+        "revision": "e5a273631047e38aaf8e4dadce9b43b28fe9f5a3",
+        "sha256": "c33c2b9240bba4895d7608ba675884f194f7f983c8e0e822ad5875fa3f120227"
+      },
+      "state": "preparing",
+      "target_digest": "029fc250507781cce38d99e896771a9a68615cec86cb0d088b504d80628bc70e"
+    }
+  }
 }
