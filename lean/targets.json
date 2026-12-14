@@ -24,6 +24,30 @@
           "value": "统一的壳序说明这些割复形的极大面如何沿余维一面依次附加，并解答论文可壳性问题中割集大小最小的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 5 and both seams are included. The last column wraps to column 0, with the row swapped exactly for the Möbius seam. Each facet has rank at least 7, and the pairwise condition begins with the second facet.",
+        "correspondence": {
+          "conclusion": "For every such graph there is a positive-length enumeration of all facets of rank 2n − 3 satisfying the singleton-difference condition for every i < j.",
+          "correspondence": "The bilingual formulas have the same variables, bounds, sets and quantifier order. The Lean equivalence supplies precisely the all-facets, once-each enumeration. Its singleton-difference clause is equivalent to ridge coverage because the omitted vertex lies outside F_i.",
+          "definitions": "The English README and both admin translations use physical rows, modular columns, the same seam flip, and complements of disconnected induced triples. The Lean face set contains the nonempty subsets of those complements. Its maximal elements are exactly the complements.",
+          "hypotheses": "For each n ≥ 5 the specialization takes k = 3 and includes both t = 0 and t = 1. The natural n with a lower-bound proof covers precisely the specified positive integer domain.",
+          "reviewer": "site-review-EfQnX6-PVDc6Dyh8BCczI2Qp-y4HltlhxiuYLkL5ogc",
+          "scope": "The source is the broader Question 9.3. The registration's restricted locator identifies Lean4Human's k = 3 specialization. Trureturing's cited theorem proves that whole specialization. This review's approval is for the specialized frozen proposition.",
+          "source_statement": "Question 9.3 of The k-cut complexes of circular and Möbius ladders, arXiv:2612.16996v1, §9.3, p. 32, asks whether Δ_k(G_n^t) is shellable for all n ≥ 5 and 3 ≤ k ≤ 2n − 5. Both seam choices are defined in §1.1 and explicitly used in the preceding sentence of §9.3."
+        },
+        "dependencies": "The frozen statement imports Mathlib and defines the adjacency and shelling predicate locally. Its graph and face meanings follow from the v1 paper. The known solution uses the pinned rowGraph and the ordered exchange theorem for disconnected triples with the complement bijection.",
+        "domains": "n is a natural number with a proof of 5 ≤ n. Bool enumerates exactly the two seam values, Fin n × Bool enumerates the vertices, and Fin length enumerates positions in one chosen shelling.",
+        "evidence": {
+          "audit_sha256": "a7c1165342e65be17cb0d011b89dea01d01ef74cbb771564c0ec8ef6f76064c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7b9cac2abb71302c531236e0427b197e3c162123b70961903d750bad2d16810"
+        },
+        "nonvacuity": "The triple {(0,0),(0,1),(2,0)} induces one edge and an isolated vertex for every allowed size and seam. Its complement is a nonempty facet. The target also asserts positive shelling length directly.",
+        "preparer": "site-publication-e5a273631047e38aaf8e4dadce9b43b28fe9f5a3",
+        "reviewer": "site-review-EfQnX6-PVDc6Dyh8BCczI2Qp-y4HltlhxiuYLkL5ogc",
+        "source_sha256": "c33c2b9240bba4895d7608ba675884f194f7f983c8e0e822ad5875fa3f120227",
+        "target_digest": "029fc250507781cce38d99e896771a9a68615cec86cb0d088b504d80628bc70e"
+      },
       "source": {
         "authors": [
           "Anshu Agarwal",
@@ -37,7 +61,7 @@
         "revision": "e5a273631047e38aaf8e4dadce9b43b28fe9f5a3",
         "sha256": "c33c2b9240bba4895d7608ba675884f194f7f983c8e0e822ad5875fa3f120227"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "029fc250507781cce38d99e896771a9a68615cec86cb0d088b504d80628bc70e"
     }
   }
