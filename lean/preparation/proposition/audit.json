@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 5 the parent question allows k = 3, 4, 5 and the target selects k = 3. Every n ≥ 5 satisfies 3 ≤ 2n − 5.",
+      "clause": "scope",
+      "conclusion": "The target asserts an affirmative shellability answer for each allowed input pair.",
+      "definitions": "Three-cut means k is fixed at 3 in the paper's family Δ_k(G_n^t).",
+      "dependencies": "The specialized question is defined using the ladder and cut-complex conventions in the paper's introduction and §1.1.",
+      "hypotheses": "The lower bound 5 ≤ n is the only numerical size hypothesis of the specialized question.",
+      "nonvacuity": "At n = 5 there are both Boolean choices and each has the disconnected triple in the facets check.",
+      "quantifiers": "For all integers n at least five and for both seam choices at each n. Lean binds n, a proof of the lower bound, and an unrestricted Boolean before the shelling existential.",
+      "scope_and_credit": "The four authors posed Question 9.3 for the full range. Lean4Human selected its k = 3 instance. Trureturing supplies the uniform affirmative proof for that instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last columns are 0 and n−1 in both encodings, including when n = 5.",
+      "clause": "vertices",
+      "conclusion": "The graph has 2n vertices, with the same coordinate labels as the English and Chinese definitions.",
+      "definitions": "Fin n is indexed from 0 through n−1. false and true represent rows 0 and 1.",
+      "dependencies": "The standard Fin and Bool types and the cardinality of their product.",
+      "hypotheses": "n ≥ 5 ensures both the column modulus and the product count are positive.",
+      "nonvacuity": "Columns 0 and 2 exist and the two row labels are distinct.",
+      "quantifiers": "All n column indices and both rows occur in the product.",
+      "scope_and_credit": "The vertex model is from §1.1 of the v1 paper, for both physical-row representations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column n−1, Fin addition wraps to 0. Between columns 0 and n−1 away from that wrap, successive columns preserve the row. At n = 5 both seams are included.",
+      "clause": "edges",
+      "conclusion": "The graph is precisely the row-preserving circular ladder for false and the row-exchanging Möbius ladder for true.",
+      "definitions": "The first disjunct is a rung. The second and third are forward and reverse instances of modular successor adjacency. Boolean negation implements the row exchange in the twisted seam.",
+      "dependencies": "Fin modular addition, Bool negation and SimpleGraph adjacency. The pinned proof uses the same rowGraph predicate.",
+      "hypotheses": "The local NeZero instance follows from 5 ≤ n. The seam test is the conjunction of the last-column test and twisted = true.",
+      "nonvacuity": "Every column has its rung and the last column has a seam edge for each of its two rows.",
+      "quantifiers": "The adjacency predicate is on all ordered vertex pairs and includes each orientation of the undirected edge set.",
+      "scope_and_credit": "The paper's §1.1 defines both physical seams. The parity test described in the paper concerns bipartiteness. Both seams are in the target at all allowed n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 the generating complements have seven vertices. Allowing the empty face in the paper gives the same facets and shelling condition.",
+      "clause": "facets",
+      "conclusion": "The subtype of maximal nonempty faces enumerates exactly the complements of the disconnected induced triples.",
+      "definitions": "Tᶜ is the finite complement in Fin n × Bool. The adjacency restriction is to the vertices of T itself. A maximal face equals its generating complement, and equal cardinalities make every such complement maximal.",
+      "dependencies": "Finset complements and subset order, induced SimpleGraph connectivity, and the cardinality of the ambient finite type.",
+      "hypotheses": "The ambient vertex count 2n exceeds three, so every generating complement is nonempty.",
+      "nonvacuity": "For every allowed n,t the triple {(0,0),(0,1),(2,0)} has a rung and an isolated vertex, so its complement is a facet.",
+      "quantifiers": "A nonempty face lies in the complement of some T of size exactly three with disconnected induced graph. The facet subtype ranges over all inclusion-maximal such faces.",
+      "scope_and_credit": "The external definition is in the introduction on p. 1. The pinned result uses the same nonempty-face encoding and the complement bijection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum size 5 the rank is 7, so natural subtraction is ordinary subtraction on the full domain.",
+      "clause": "purity",
+      "conclusion": "Every facet has 2n − 3 vertices.",
+      "definitions": "Lean computes the rank as the natural-number vertex count 2 * n − 3. The corresponding simplicial dimension is 2n − 4.",
+      "dependencies": "The complement cardinality identity and the facet characterization.",
+      "hypotheses": "There are 2n vertices, and each generating triple contains exactly three vertices.",
+      "nonvacuity": "The disconnected triple witness ensures the purity assertion applies to at least one facet for each graph.",
+      "quantifiers": "Every indexed facet has the same cardinality, and the index equivalence covers every facet.",
+      "scope_and_credit": "The rank specializes the paper's pure dimension 2n − k − 1 on p. 2. The pinned proof includes the identical rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean's zero-based indexing is the same order after reindexing the manuscript's one-based list. A one-facet order has no i < j pairs.",
+      "clause": "order",
+      "conclusion": "An order with positive length covers all facets and has no repetitions.",
+      "definitions": "Fin length carries the usual linear order on the index range. A bijection to the facet subtype encodes a list with every facet exactly once.",
+      "dependencies": "Finiteness of Finsets over a finite vertex set and bijective enumeration by Fin length.",
+      "hypotheses": "The graph is finite and its facet set is nonempty.",
+      "nonvacuity": "Lean explicitly requires 0 < length and the disconnected-triple witness gives a facet for each input graph.",
+      "quantifiers": "There exists a length and a bijection for each graph. The positive length and ridge condition constrain that same bijection.",
+      "scope_and_credit": "The README expands shellability into an existence statement for the selected problem. The pinned proof gives an ordering for every allowed graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first facet has no earlier index. All later pairs are required, and l can equal i when the earlier intersection is already a ridge.",
+      "clause": "ridge",
+      "conclusion": "Every intersection with an earlier facet lies in a shared codimension-one face. Conversely, a shared ridge covering that intersection gives the singleton difference and w ∉ F_i.",
+      "definitions": "F_j minus F_l is the singleton {w}. Thus F_j ∩ F_l is obtained by deleting w from F_j and contains F_j ∩ F_i.",
+      "dependencies": "Fin index order, finset difference and singleton, and the equivalence between deleting one vertex and taking a ridge.",
+      "hypotheses": "Facets are distinct and all have the same positive rank. Both i and l precede j.",
+      "nonvacuity": "For each graph there are distinct disconnected triples, for example {(0,0),(0,1),(2,b)} for the two rows b, so there are distinct facets and the exchange condition has pairs to check.",
+      "quantifiers": "For every i < j in the chosen order, the target supplies an index l < j and a vertex w in F_j outside F_i. The supplied l may depend on i and j.",
+      "scope_and_credit": "This is the standard pure shelling criterion used in the bilingual statements and literally in the pinned IsPureShellableOfRank definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7b9cac2abb71302c531236e0427b197e3c162123b70961903d750bad2d16810",
+  "repository": "lean4human/L4H-20261212-133145-BD28-CircularAndMobiusLadderThreeCutShellability",
+  "reviewer_operation": "site-review-EfQnX6-PVDc6Dyh8BCczI2Qp-y4HltlhxiuYLkL5ogc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full 33-page v1 PDF independently reproduces the indexed transcription hash. Its title page identifies the four authors and arXiv v1, the introduction and §1.1 give the facet and graph definitions, and p. 32 states Question 9.3 and the checked small cases. Theorem 1.1 gives a wedge-of-spheres homotopy type, while §9.3 explicitly leaves the shellability question and reports checks only at n ∈ {5,6}. The paper's 2n − 5 is the upper endpoint of its k range. The prior-solution reference is absent from the packet index and was corroborated from the exact commit and path in the offline trureturing Git object store. The source proof orders all disconnected induced triples, transfers the order by the complement bijection, proves the 2n − 3 rank, and supplies the ridge witnesses for all n ≥ 5 and both seams. This establishes correspondence and the presence of a full proof for the frozen scope by source inspection. https://arxiv.org/pdf/2612.16996v1 https://github.com/the-omega-institute/trureturing/blob/1c5fcd13fc7d041dd64ee6ff2bb9a69d4f4085b6/D5/S3/Combinatorics/Graph/LadderCut/LadderCut3Shelling.lean#L552-L572 https://github.com/the-omega-institute/trureturing/blob/1c5fcd13fc7d041dd64ee6ff2bb9a69d4f4085b6/D5/S3/Combinatorics/Graph/LadderCut/LadderCut3Order.lean#L684-L712",
+  "source_digest": "c33c2b9240bba4895d7608ba675884f194f7f983c8e0e822ad5875fa3f120227",
+  "target_id": "proposition"
+}

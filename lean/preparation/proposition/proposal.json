@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 5$ and both choices $t\\in\\{0,1\\}$, is the three-cut complex $\\Delta_3(G_n^t)$ shellable?",
+      "id": "scope",
+      "lean_fragment": "  ∀ (n : ℕ) (hn : 5 ≤ n) (twisted : Bool),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $G_n^t$ form the set $V=\\{0,\\ldots,n-1\\}\\times\\{0,1\\}$.",
+      "id": "vertices",
+      "lean_fragment": "    let Vertex := Fin n × Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its undirected edges are the rungs $\\{(i,0),(i,1)\\}$ in every column, the rails $\\{(i,\\varepsilon),(i+1,\\varepsilon)\\}$ for $0\\le i<n-1$ and $\\varepsilon\\in\\{0,1\\}$, and the seam edges $\\{(n-1,\\varepsilon),(0,(\\varepsilon+t)\\bmod 2)\\}$ for $\\varepsilon\\in\\{0,1\\}$. The seam $t=0$ gives the circular ladder $CL_n$ and $t=1$ gives the Möbius ladder $M_{2n}$. Each seam is allowed at every $n\\ge 5$.",
+      "id": "edges",
+      "lean_fragment": "    let nextColumn (i : Fin n) : Fin n := i + 1\n    let seamRow (i : Fin n) (row : Bool) : Bool :=\n      if i.val + 1 = n ∧ twisted = true then !row else row\n    let ladder : SimpleGraph Vertex :=\n      { Adj := fun u v =>\n          (v.1 = u.1 ∧ v.2 = !u.2) ∨\n          (v.1 = nextColumn u.1 ∧ v.2 = seamRow u.1 u.2) ∨\n          (u.1 = nextColumn v.1 ∧ u.2 = seamRow v.1 v.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The facets of $\\Delta_3(G_n^t)$ are the sets $V\\setminus T$ where $|T|=3$ and the induced subgraph $G_n^t[T]$ is disconnected.",
+      "id": "facets",
+      "lean_fragment": "    let faces : Set (Finset Vertex) :=\n      {F | F.Nonempty ∧ ∃ T : Finset Vertex,\n        T.card = 3 ∧ ¬ (ladder.induce (↑T : Set Vertex)).Connected ∧ F ⊆ Tᶜ}\n    ∃ (length : ℕ) (facets : Fin length ≃ {F : Finset Vertex // Maximal (· ∈ faces) F}),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every facet has $2n-3$ vertices.",
+      "id": "purity",
+      "lean_fragment": "(∀ i, (facets i).val.card = 2 * n - 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A shelling is a nonempty order $F_1,\\ldots,F_m$ of all facets, each appearing once",
+      "id": "order",
+      "lean_fragment": "    ∃ (length : ℕ) (facets : Fin length ≃ {F : Finset Vertex // Maximal (· ∈ faces) F}),\n      0 < length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $i<j$ there exist $\\ell<j$ and $w\\in F_j\\setminus F_i$ with\n$$\nF_j\\setminus F_\\ell=\\{w\\}.\n$$",
+      "id": "ridge",
+      "lean_fragment": "        ∀ ⦃i j : Fin length⦄, i < j →\n          ∃ l < j, ∃ w ∈ (facets j).val \\ (facets i).val,\n            (facets j).val \\ (facets l).val = {w}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5a273631047e38aaf8e4dadce9b43b28fe9f5a3",
+  "reading": {
+    "en": {
+      "contribution": "For each ladder of length at least five, either seam admits a nonempty pure shelling. Each facet appears once, contains three fewer vertices than twice the ladder length, and satisfies the ridge condition with earlier facets.",
+      "credit": "Anshu Agarwal, Biplab Basak, Utkarsh Dubey and Debolina Ghosh posed Question 9.3 on page 32 of arXiv:2612.16996v1. They checked ladder lengths five and six. Trureturing supplied the uniform proof for the three-cut case.",
+      "motivation": "Question 9.3 asks about shellability of cut complexes in both ladder families. For three cuts, the facets are complements of disconnected triples.",
+      "statement": "For every integer $n\\ge 5$ and both choices $t\\in\\{0,1\\}$, is the three-cut complex $\\Delta_3(G_n^t)$ shellable?\n\nThe facets of $\\Delta_3(G_n^t)$ are the sets $V\\setminus T$ where $|T|=3$ and the induced subgraph $G_n^t[T]$ is disconnected. Every facet has $2n-3$ vertices. A shelling is a nonempty order $F_1,\\ldots,F_m$ of all facets, each appearing once, such that for every $i<j$ there exist $\\ell<j$ and $w\\in F_j\\setminus F_i$ with\n$$\nF_j\\setminus F_\\ell=\\{w\\}.\n$$\nThis condition says that each intersection with an earlier facet lies in a codimension-one face shared with an earlier facet.",
+      "title": "Shellability of three-cut complexes of circular and Möbius ladders"
+    },
+    "zh": {
+      "contribution": "每种接缝的梯图长度至少为五时，存在非空纯壳序。每个极大面恰出现一次，顶点数比梯长的两倍少三，并与所有在先极大面满足余维一面的条件。",
+      "credit": "Anshu Agarwal、Biplab Basak、Utkarsh Dubey 和 Debolina Ghosh 在 arXiv:2612.16996v1 第 32 页提出问题 9.3，并报告长度五和六的实例。Trureturing 给出了三割情形的统一证明。",
+      "motivation": "问题 9.3 问两族梯图的割复形是否可壳。三割时，每个极大面是不连通三元组的补集。",
+      "statement": "对每个整数 $n\\ge 5$ 和两种接缝 $t\\in\\{0,1\\}$，三割复形 $\\Delta_3(G_n^t)$ 是否可壳？\n\n$\\Delta_3(G_n^t)$ 的极大面是所有满足 $|T|=3$ 且诱导子图 $G_n^t[T]$ 不连通的顶点集 $T$ 的补集 $V\\setminus T$。每个极大面有 $2n-3$ 个顶点。壳序是全体极大面的非空排列 $F_1,\\ldots,F_m$，每个极大面恰出现一次，并且对任意 $i<j$，存在 $\\ell<j$ 和 $w\\in F_j\\setminus F_i$，使得\n$$\nF_j\\setminus F_\\ell=\\{w\\}.\n$$\n这个条件要求当前极大面与任一在先极大面的交，都包含在当前极大面和某个在先极大面共有的余维一面中。",
+      "title": "环形梯图与莫比乌斯梯图三割复形的可壳性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-133145-BD28-CircularAndMobiusLadderThreeCutShellability",
+  "review_scope": {
+    "boundary_cases": "n = 5 and both seams are included. The last column wraps to column 0, with the row swapped exactly for the Möbius seam. Each facet has rank at least 7, and the pairwise condition begins with the second facet.",
+    "correspondence": {
+      "conclusion": "For every such graph there is a positive-length enumeration of all facets of rank 2n − 3 satisfying the singleton-difference condition for every i < j.",
+      "correspondence": "The bilingual formulas have the same variables, bounds, sets and quantifier order. The Lean equivalence supplies precisely the all-facets, once-each enumeration. Its singleton-difference clause is equivalent to ridge coverage because the omitted vertex lies outside F_i.",
+      "definitions": "The English README and both admin translations use physical rows, modular columns, the same seam flip, and complements of disconnected induced triples. The Lean face set contains the nonempty subsets of those complements. Its maximal elements are exactly the complements.",
+      "hypotheses": "For each n ≥ 5 the specialization takes k = 3 and includes both t = 0 and t = 1. The natural n with a lower-bound proof covers precisely the specified positive integer domain.",
+      "reviewer": "site-review-EfQnX6-PVDc6Dyh8BCczI2Qp-y4HltlhxiuYLkL5ogc",
+      "scope": "The source is the broader Question 9.3. The registration's restricted locator identifies Lean4Human's k = 3 specialization. Trureturing's cited theorem proves that whole specialization. This review's approval is for the specialized frozen proposition.",
+      "source_statement": "Question 9.3 of The k-cut complexes of circular and Möbius ladders, arXiv:2612.16996v1, §9.3, p. 32, asks whether Δ_k(G_n^t) is shellable for all n ≥ 5 and 3 ≤ k ≤ 2n − 5. Both seam choices are defined in §1.1 and explicitly used in the preceding sentence of §9.3."
+    },
+    "dependencies": "The frozen statement imports Mathlib and defines the adjacency and shelling predicate locally. Its graph and face meanings follow from the v1 paper. The known solution uses the pinned rowGraph and the ordered exchange theorem for disconnected triples with the complement bijection.",
+    "domains": "n is a natural number with a proof of 5 ≤ n. Bool enumerates exactly the two seam values, Fin n × Bool enumerates the vertices, and Fin length enumerates positions in one chosen shelling.",
+    "nonvacuity": "The triple {(0,0),(0,1),(2,0)} induces one edge and an isolated vertex for every allowed size and seam. Its complement is a nonempty facet. The target also asserts positive shelling length directly.",
+    "preparer": "site-publication-e5a273631047e38aaf8e4dadce9b43b28fe9f5a3",
+    "reviewer": "site-review-EfQnX6-PVDc6Dyh8BCczI2Qp-y4HltlhxiuYLkL5ogc",
+    "source_sha256": "c33c2b9240bba4895d7608ba675884f194f7f983c8e0e822ad5875fa3f120227",
+    "target_digest": "029fc250507781cce38d99e896771a9a68615cec86cb0d088b504d80628bc70e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anshu Agarwal",
+      "Biplab Basak",
+      "Utkarsh Dubey",
+      "Debolina Ghosh"
+    ],
+    "locator": "Question Nine dot Three in the subsection on shellability, restricted to cut sets of size three.",
+    "path": "README.md",
+    "prior_credit": "Agarwal, Basak, Dubey, and Ghosh asked the shellability question over a range of cut sizes and reported checked shelling orders for five and six columns. Trureturing gives a uniform shelling for cut sets of size three for both seams at every allowed number of columns.",
+    "revision": "e5a273631047e38aaf8e4dadce9b43b28fe9f5a3",
+    "sha256": "c33c2b9240bba4895d7608ba675884f194f7f983c8e0e822ad5875fa3f120227"
+  },
+  "source_digest": "c33c2b9240bba4895d7608ba675884f194f7f983c8e0e822ad5875fa3f120227",
+  "sources": {
+    "README.md": {
+      "sha256": "c33c2b9240bba4895d7608ba675884f194f7f983c8e0e822ad5875fa3f120227"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 5 ≤ n) (twisted : Bool),\n    letI : NeZero n := ⟨by omega⟩\n    let Vertex := Fin n × Bool\n    let nextColumn (i : Fin n) : Fin n := i + 1\n    let seamRow (i : Fin n) (row : Bool) : Bool :=\n      if i.val + 1 = n ∧ twisted = true then !row else row\n    let ladder : SimpleGraph Vertex :=\n      { Adj := fun u v =>\n          (v.1 = u.1 ∧ v.2 = !u.2) ∨\n          (v.1 = nextColumn u.1 ∧ v.2 = seamRow u.1 u.2) ∨\n          (u.1 = nextColumn v.1 ∧ u.2 = seamRow v.1 v.2)\n        symm := ⟨by\n          intro u v h\n          rcases h with ⟨hcol, hrow⟩ | h | h\n          · exact Or.inl ⟨hcol.symm, by simp [hrow]⟩\n          · exact Or.inr (Or.inr h)\n          · exact Or.inr (Or.inl h)⟩\n        loopless := ⟨by\n          have next_ne (i : Fin n) : nextColumn i ≠ i := by\n            have hn' : 1 < n := by omega\n            have hval : (nextColumn i).val = (i.val + 1) % n := by\n              simp [nextColumn, Fin.val_add, Nat.mod_eq_of_lt hn']\n            have hi := i.isLt\n            intro h\n            rw [h] at hval\n            by_cases hlt : i.val + 1 < n\n            · rw [Nat.mod_eq_of_lt hlt] at hval\n              omega\n            · have hwrap : i.val + 1 = n := by omega\n              rw [hwrap, Nat.mod_self] at hval\n              omega\n          intro u h\n          rcases h with ⟨_, hrow⟩ | ⟨hcol, _⟩ | ⟨hcol, _⟩\n          · cases u.2 <;> simp at hrow\n          · exact next_ne u.1 hcol.symm\n          · exact next_ne u.1 hcol.symm⟩ }\n    let faces : Set (Finset Vertex) :=\n      {F | F.Nonempty ∧ ∃ T : Finset Vertex,\n        T.card = 3 ∧ ¬ (ladder.induce (↑T : Set Vertex)).Connected ∧ F ⊆ Tᶜ}\n    ∃ (length : ℕ) (facets : Fin length ≃ {F : Finset Vertex // Maximal (· ∈ faces) F}),\n      0 < length ∧ (∀ i, (facets i).val.card = 2 * n - 3) ∧\n        ∀ ⦃i j : Fin length⦄, i < j →\n          ∃ l < j, ∃ w ∈ (facets j).val \\ (facets i).val,\n            (facets j).val \\ (facets l).val = {w}\n",
+    "state": "preparing",
+    "target_digest": "029fc250507781cce38d99e896771a9a68615cec86cb0d088b504d80628bc70e"
+  },
+  "target_id": "proposition"
+}
